@@ -1,0 +1,4 @@
+*.py text eol=lf
+*.ttf binary
+*.png binary
+dither-press/art/*-OFL.txt -text -whitespace

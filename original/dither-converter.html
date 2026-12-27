@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Threshold · Dither Press</title>
+  <link rel="stylesheet" href="dither.css">
+  <link rel="stylesheet" href="dither-converter.css">
+  <script src="dither-core.js" defer></script>
+  <script src="dither-converter.js" defer></script>
+  <script src="soft-body.js" defer></script>
+</head>
+<body class="press-page">
+  <canvas class="press-backdrop" width="640" height="384" aria-hidden="true"></canvas>
+  <header class="masthead">
+    <a class="masthead__name" href="dither.html">Dither Press</a>
+    <nav aria-label="Related tools"><a href="https://het.aridlin.pl/">All converters ↗</a></nav>
+  </header>
+
+  <main class="converter">
+    <section class="converter__intro" aria-labelledby="tool-title">
+      <h1 id="tool-title">Image <span>threshold</span></h1>
+      <p>Convert an image to a dithered PNG. Files stay in your browser.</p>
+    </section>
+
+    <div class="workbench">
+      <section class="settings" aria-label="Conversion settings">
+        <label class="file-picker" id="drop-zone" for="source-file">
+          <input type="file" id="source-file" accept="image/*" aria-describedby="file-help">
+          <strong>Open image <span aria-hidden="true">↗</span></strong>
+          <small id="file-help">Drop a file or choose one</small>
+        </label>
+        <p class="file-name" id="file-name">Sample image</p>
+
+        <div class="setting">
+          <label for="method">Screen</label>
+          <select id="method">
+            <option value="tile">Dumb-ass dither</option>
+            <option value="smart">Smartass Dither</option>
+            <option value="bayer">Bayer</option>
+            <option value="atkinson">Atkinson halftone</option>
+            <option value="halftone">Halftone</option>
+          </select>
+        </div>
+
+        <fieldset class="setting">
+          <legend>Palette</legend>
+          <div class="options">
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="tones" value="2" checked>
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>2 tones</span>
+            </label>
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="tones" value="3">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>3 tones</span>
+            </label>
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="tones" value="4">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>4 tones</span>
+            </label>
+            <label id="source-color" class="gc-button" data-soft-body hidden>
+              <input type="radio" name="tones" value="color">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>Source color</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="setting">
+          <div class="setting__row"><label for="threshold">Threshold</label><output id="threshold-value" for="threshold">50%</output></div>
+          <input id="threshold" type="range" min="0" max="100" value="50">
+        </div>
+
+        <div class="setting">
+          <div class="setting__row"><label for="pixel-size">Dither pixel size</label><output id="pixel-size-value" for="pixel-size">1 px</output></div>
+          <input id="pixel-size" type="range" min="1" max="32" value="1">
+          <label class="setting__check"><input id="smooth-output" type="checkbox"> Smooth output</label>
+        </div>
+
+        <button class="gc-button download" type="button" id="download" data-soft-body disabled>
+          <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+          <span>Download PNG <span aria-hidden="true">↓</span></span>
+        </button>
+        <p class="converter-status" id="converter-status" role="status" hidden></p>
+      </section>
+
+      <section class="proof" aria-label="Image comparison">
+        <figure>
+          <figcaption>Original</figcaption>
+          <div class="proof__image"><canvas id="original" width="480" height="360" role="img" aria-label="Original image preview"></canvas></div>
+        </figure>
+        <figure>
+          <figcaption>Converted <span id="resolution"></span></figcaption>
+          <div class="proof__image"><canvas id="converted" width="480" height="360" role="img" aria-label="Converted image preview"></canvas></div>
+        </figure>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

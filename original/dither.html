@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dither Press · Signal Geometry</title>
+  <link rel="stylesheet" href="dither.css">
+  <script src="dither-core.js" defer></script>
+  <script src="dither.js" defer></script>
+  <script src="soft-body.js" defer></script>
+</head>
+<body class="press-page showcase-page">
+  <canvas class="press-backdrop" width="640" height="384" aria-hidden="true"></canvas>
+  <header class="masthead">
+    <a class="masthead__name" href="#top">Dither Press</a>
+    <nav aria-label="Showcase">
+      <a href="#language">Style language</a>
+      <a href="#overlay">Overlay</a>
+      <a href="#specimens">Specimens</a>
+      <a href="dither-converter.html">Image Threshold</a>
+      <a href="index.html">Signal Geometry</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="front" aria-labelledby="title">
+      <div class="front__type">
+        <h1 id="title">Dither <span>Press</span></h1>
+        <p>Four inks, directional screens, and strong silhouettes for screens and print.</p>
+        <a class="gc-button" data-soft-body href="#screening">
+          <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+          <span>Try the screens ↓</span>
+        </a>
+      </div>
+      <figure class="front__plate">
+        <canvas data-plate="fold" width="360" height="248" role="img" aria-label="Dithered print of folded geometric bands"></canvas>
+        <figcaption><span>Fold study</span><span id="fold-mode">Dumb-ass dither / 4 tones</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="showcase press-language" id="language" aria-labelledby="language-title">
+      <header class="section-head"><h2 id="language-title">Style language</h2></header>
+      <dl class="press-language__rules">
+        <div>
+          <dt>Start with four inks</dt>
+          <dd>Use near-black <code>#191815</code> for dominant fields and deep shadows, rust <code>#943823</code> for transitions, orange <code>#ee653c</code> for emphasis, and paper <code>#f4edda</code> for highlights and high-contrast type. Give each composition a clear dominant tone and keep solids at both ends of the tonal range.</dd>
+        </div>
+        <div>
+          <dt>Screen between adjacent inks</dt>
+          <dd>Use the Dumb-ass Dither broken-stripes atlas. Each 8×8 tile mixes two neighboring inks. Round the fractional tone to the nearest eighth to select the tile’s coverage, from zero to full. Draw the atlas at a crisp integer pixel scale.</dd>
+        </div>
+        <div>
+          <dt>Let the shape set the direction</dt>
+          <dd>Choose the stripe direction and tone field from the surface’s contour, axis, and depth. Follow edges, folds, and curves with directional bands. Clip the screen to the silhouette and anchor it in local coordinates so it stays in place as the surface moves.</dd>
+        </div>
+        <div>
+          <dt>Give each surface its own treatment</dt>
+          <dd>Give large surfaces broad bands, tonal transitions, and room for solid fields. Concentrate the texture in a small strip, corner, or edge on controls and selected rows. Let radial surfaces carry the pattern along their sectors.</dd>
+        </div>
+        <div>
+          <dt>Keep the reading surface clear</dt>
+          <dd>Set labels, numbers, icons, tooltips, and small markers on solid, high-contrast ink or paper. Keep their silhouettes crisp. For overlays, put the screen on the frame or accent and check legibility against both bright and dark surroundings.</dd>
+        </div>
+        <div>
+          <dt>Make emphasis legible at a glance</dt>
+          <dd>Use distinct solid tones and clear borders to separate resting, focused, selected, and disabled states. Tune density and pixel scale to the space each surface has. At small sizes, preserve the silhouette and the contrast first.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="screening" id="screening" aria-label="Dither controls">
+      <div class="screening__controls" id="screening-controls" hidden>
+        <fieldset>
+          <legend>Screen</legend>
+          <div class="options">
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="screen" value="tile" checked>
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>Dumb-ass dither</span>
+            </label>
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="screen" value="smart">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>Smartass Dither</span>
+            </label>
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="screen" value="bayer">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>Bayer</span>
+            </label>
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="screen" value="atkinson">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>Atkinson halftone</span>
+            </label>
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="screen" value="halftone">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>Halftone</span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Palette</legend>
+          <div class="options">
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="tones" value="3">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>3 tones</span>
+            </label>
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="tones" value="4" checked>
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>4 tones</span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="screening__stripes" id="stripe-controls">
+          <legend>Stripes</legend>
+          <div class="options">
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="stripes" value="original">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>Original</span>
+            </label>
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="stripes" value="even">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>Even stripes</span>
+            </label>
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="stripes" value="wide">
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>Wide bands</span>
+            </label>
+            <label class="gc-button" data-soft-body>
+              <input type="radio" name="stripes" value="broken" checked>
+              <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+              <span>Broken stripes</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+      <canvas class="screening__ramp" data-plate="ramp" width="720" height="60" role="img" aria-label="Continuous tonal ramp rendered with the selected dither and palette"></canvas>
+    </section>
+
+    <figure class="cube-study">
+      <figcaption>Cube study</figcaption>
+      <canvas data-plate="cube" width="480" height="240" role="img" aria-label="A lit cube with three shaded faces and a cast shadow, rendered with the selected screen and palette"></canvas>
+    </figure>
+
+    <section class="showcase" id="overlay" aria-labelledby="overlay-title">
+      <header class="section-head">
+        <h2 id="overlay-title">On screen</h2>
+        <button class="gc-button" id="transmission-toggle" type="button" data-soft-body aria-controls="transmission" aria-pressed="true" hidden>
+          <svg class="gc-button__shape" aria-hidden="true" focusable="false"><path class="gc-button__outline"/></svg>
+          <span>Transmission</span>
+        </button>
+      </header>
+      <div class="stage">
+        <canvas class="stage__back" data-plate="terrain" width="552" height="288" aria-hidden="true"></canvas>
+        <div class="popup">
+          <span>Incoming</span>
+          <strong>West relay</strong>
+          <small>Channel 03</small>
+        </div>
+        <div class="transmission" id="transmission">
+          <span>Transmission</span>
+          <p>West relay is back on the air.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" id="specimens" aria-labelledby="specimens-title">
+      <header class="section-head"><h2 id="specimens-title">Specimens</h2></header>
+      <div class="specimens">
+        <figure class="chapter">
+          <figcaption>Chapter heading</figcaption>
+          <div class="chapter__plate">
+            <span>Chapter 04</span>
+            <p>Outer<br>Berth</p>
+            <canvas data-plate="ramp" width="300" height="20" aria-hidden="true"></canvas>
+          </div>
+        </figure>
+        <figure class="poster">
+          <figcaption>Poster layout</figcaption>
+          <div class="poster__plate">
+            <p>Night<br>Survey</p>
+            <canvas data-plate="poster" width="330" height="174" aria-hidden="true"></canvas>
+            <div>Broadcast 03</div>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
