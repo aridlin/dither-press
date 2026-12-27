@@ -274,7 +274,7 @@ Set `ARID_REDUCED_MOTION=1` before launch or use `instruments.set_reduced_motion
 
 ## Maintaining the kit
 
-`python3 tools/export-style.py` in the repository root refreshes the shared controls, title bar, artwork and terminal preset from the suite. Edit their originals in `live/`, `desktop/`, `art/` or the Ghostty overlay first. The kit’s own compositions, gallery and web starter live here. Run `python3 tools/export-style.py --check` and `python3 -B tests/test_dither_press.py` from the repository root. Regenerate the desktop images inside this directory with `python gallery.py --preview`, `python studio.py --preview` and `python states.py`.
+Run `python3 -B tests/test_dither_press.py` from the repository root to exercise the kit in isolation at 1× and 2× scale. Regenerate the desktop images inside this directory with `python gallery.py --preview`, `python studio.py --preview` and `python states.py`.
 
 ## Rights and dependencies
 
