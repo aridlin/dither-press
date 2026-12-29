@@ -2,6 +2,8 @@
 
 A design language for interfaces with printed texture, cut corners and high-contrast type. The original browser experiments and the component kit used by [Aridlin Recovery](https://github.com/aridlin/aridlin-recovery) and [Files](https://github.com/aridlin/aridlin-files) live here together.
 
+[Paper Press](paper-press/README.md) adapts the system for monochrome thermal rolls and optional process magenta or cyan.
+
 [Visual guide and examples](dither-press/GUIDE.md) · [Component reference](dither-press/README.md) · [Original showcase](original/dither.html) · [Image converter](original/dither-converter.html)
 
 ![Dither Press component gallery](dither-press/preview.png)
